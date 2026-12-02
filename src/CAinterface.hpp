@@ -469,7 +469,7 @@ struct Interface {
             unit_vec_neighbor[0] = neighbor_x[n] / dist_to_neighbor;
             unit_vec_neighbor[1] = neighbor_y[n] / dist_to_neighbor;
             unit_vec_neighbor[2] = neighbor_z[n] / dist_to_neighbor;
-            float mis_angle = (180.0 / 3.14159) * Kokkos::acos(primary_arm_dir_z);
+            float mis_angle = (180.0 / 3.14159) * Kokkos::acos(Kokkos::fabs(primary_arm_dir_z));
             crit_diagonal_length(26 * index + n) = dist_to_neighbor + _epsilon * mis_angle;
         }
     }
