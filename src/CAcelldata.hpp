@@ -292,9 +292,9 @@ struct CellData {
                             // Optionally consider periodic boundary condition in distance calculation
                             if (is_periodic) {
                                 distance_to_this_grain_x =
-                                    Kokkos::fmin(distance_to_this_grain_x, grid.nx - distance_to_this_grain_x);
+                                    Kokkos::fmin(distance_to_this_grain_x, (grid.nx - 2) - distance_to_this_grain_x);
                                 distance_to_this_grain_y =
-                                    Kokkos::fmin(distance_to_this_grain_y, grid.ny - distance_to_this_grain_y);
+                                    Kokkos::fmin(distance_to_this_grain_y, (grid.ny - 2) - distance_to_this_grain_y);
                             }
                             float distance_to_this_grain =
                                 Kokkos::sqrt(distance_to_this_grain_x * distance_to_this_grain_x +
