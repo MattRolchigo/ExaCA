@@ -53,6 +53,7 @@ struct InterfacialResponseFunction {
         }
         else if (_inputs.function[phase_num] == _inputs.xie) {
             // Normalize only the leading coefficient: V = A*e^(B/x)*e^(C/(D-x))
+	    _inputs.A[phase_num] *= static_cast<float>(deltat / deltax);
         }
     }
 
